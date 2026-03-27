@@ -1,0 +1,22 @@
+# Node.js
+node_modules/
+dist/
+dist_electron/
+*.log
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local

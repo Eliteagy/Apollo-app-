@@ -1,0 +1,386 @@
+.coding-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #080808;
+  color: #a0a0a0;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+/* Header Styles */
+.ide-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.6rem 1rem;
+  background: rgba(15, 15, 15, 0.8);
+  border-bottom: 1px solid rgba(255, 0, 51, 0.1);
+}
+
+.ide-title-section {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.ide-title {
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.ide-version {
+  font-size: 0.7rem;
+  color: var(--accent-red);
+  background: rgba(255, 0, 51, 0.1);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.breadcrumb-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.breadcrumb-path {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.path-input {
+  background: transparent;
+  border: none;
+  color: #999;
+  font-size: 0.8rem;
+  width: 300px;
+  outline: none;
+}
+
+.ide-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.action-pill {
+  background: rgba(255, 0, 51, 0.1);
+  color: var(--accent-red);
+  border: 1px solid rgba(255, 0, 51, 0.2);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.action-icon {
+  background: transparent;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  padding: 0.3rem;
+  display: flex;
+  align-items: center;
+}
+
+.action-icon:hover {
+  color: #fff;
+}
+
+/* Body Layout */
+.ide-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* File Explorer */
+.file-explorer {
+  width: 240px;
+  background: #0a0a0a;
+  border-right: 1px solid rgba(255, 0, 51, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s;
+}
+
+.file-explorer.collapsed {
+  width: 40px;
+}
+
+.explorer-header {
+  padding: 0.8rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  color: #555;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.explorer-header:hover {
+  color: #999;
+}
+
+.tree-container {
+  flex: 1;
+  padding: 0.5rem 0;
+  overflow-y: auto;
+}
+
+.tree-container.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem 1rem;
+  opacity: 0.3;
+}
+
+.tiny-muted {
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tree-item {
+  padding: 0.3rem 1rem;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.item-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.2s;
+}
+
+.item-label:hover {
+  color: #fff;
+  background: rgba(255, 0, 51, 0.05);
+}
+
+.folder-icon {
+  color: #888;
+}
+
+.sub-tree {
+  margin-left: 1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  padding-left: 0.2rem;
+  margin-top: 0.2rem;
+}
+
+.transparent {
+  opacity: 0;
+}
+
+.rotated {
+  transform: rotate(-90deg);
+}
+
+/* Editor Area */
+.editor-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  position: relative;
+}
+
+.editor-placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.placeholder-icon {
+  color: rgba(255, 0, 51, 0.1);
+  margin-bottom: 2rem;
+}
+
+.placeholder-content h2 {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #444;
+  margin-bottom: 0.5rem;
+}
+
+.placeholder-content p {
+  font-size: 0.9rem;
+  color: #222;
+  margin-bottom: 2rem;
+}
+
+.open-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: #666;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.open-btn:hover {
+  background: rgba(255, 0, 51, 0.05);
+  border-color: rgba(255, 0, 51, 0.2);
+  color: #999;
+}
+
+.editor-footer {
+  padding: 0.4rem 1rem;
+  background: #050505;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  font-size: 0.7rem;
+}
+
+.footer-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #444;
+}
+
+/* AI Assistant Pane */
+.ai-assistant-pane {
+  width: 320px;
+  background: #0a0a0a;
+  border-left: 1px solid rgba(255, 0, 51, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.pane-header {
+  padding: 0.8rem 1rem;
+  background: rgba(15, 15, 15, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #eee;
+}
+
+.assistant-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  gap: 1rem;
+}
+
+.model-selector {
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.notice-box {
+  background: rgba(255, 0, 51, 0.05);
+  border: 1px solid rgba(255, 0, 51, 0.1);
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  color: #999;
+  position: relative;
+}
+
+.close-notice {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  color: #444;
+  cursor: pointer;
+}
+
+.chat-history {
+  flex: 1;
+}
+
+.chat-input-box {
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chat-input-box textarea {
+  background: transparent;
+  border: none;
+  color: #eee;
+  font-size: 0.85rem;
+  resize: none;
+  height: 80px;
+  outline: none;
+}
+
+.input-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.engine-icon {
+  color: #444;
+}
+
+.send-btn {
+  background: var(--accent-red);
+  color: white;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.send-btn:hover {
+  opacity: 0.9;
+}

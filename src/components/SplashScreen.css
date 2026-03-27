@@ -1,0 +1,100 @@
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  animation: splashFadeOut 0.8s ease-in-out 3.2s forwards;
+}
+
+@keyframes splashFadeOut {
+  from { opacity: 1; pointer-events: all; }
+  to { opacity: 0; pointer-events: none; }
+}
+
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5rem;
+  animation: contentEntrance 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes contentEntrance {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.splash-logos-row {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  justify-content: center;
+}
+
+.splash-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.splash-logo.golfer {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+}
+
+.splash-logo.sun {
+  filter: drop-shadow(0 0 15px rgba(255, 204, 51, 0.3));
+}
+
+.splash-logo.moon {
+  filter: drop-shadow(0 0 15px rgba(255, 0, 51, 0.3));
+}
+
+.splash-text-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.splash-title {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.agency-text {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+}
+
+.splash-loader {
+  width: 250px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.loader-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  animation: loaderProgress 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes loaderProgress {
+  from { left: -100%; width: 100%; }
+  to { left: 0%; width: 100%; }
+}

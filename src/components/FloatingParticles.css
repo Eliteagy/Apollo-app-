@@ -1,0 +1,36 @@
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  background: var(--accent-red);
+  border-radius: 50%;
+  box-shadow: 0 0 10px 1px rgba(255, 0, 51, 0.4);
+  animation: floatAround infinite linear;
+}
+
+@keyframes floatAround {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(30px, -50px) scale(1.2);
+  }
+  50% {
+    transform: translate(-20px, -100px) scale(1);
+  }
+  75% {
+    transform: translate(-40px, -50px) scale(0.8);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}

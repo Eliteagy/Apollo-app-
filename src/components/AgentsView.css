@@ -1,0 +1,243 @@
+.agents-view {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 3rem;
+  height: 100%;
+  overflow-y: auto;
+  position: relative; /* For the absolute particles */
+}
+
+/* --- Floating Gold Particles --- */
+.floating-particles {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: none;
+  border-radius: 50%;
+  animation: floatParticle linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes floatParticle {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+/* ------------------------------- */
+
+.agents-header {
+  margin-bottom: 2rem;
+  text-align: center;
+  animation: fadeInDown 0.5s ease-out;
+  z-index: 1;
+}
+
+.agents-header h1 {
+  font-size: 2.5rem;
+  font-weight: 300;
+  margin: 0 0 0.5rem 0;
+  color: #fff;
+  letter-spacing: 2px;
+}
+
+.agents-header p {
+  color: #888;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.agents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 3rem;
+  animation: fadeIn 0.8s ease-out;
+  z-index: 1;
+}
+
+.agent-card {
+  background: rgba(20, 20, 20, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.agent-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 0, 51, 0.05) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.agent-card:hover {
+  border-color: rgba(255, 0, 51, 0.8); /* Stronger red on hover */
+  box-shadow: 0 10px 30px rgba(255, 0, 51, 0.15);
+}
+
+.agent-card:hover::before {
+  opacity: 1;
+}
+
+.agent-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  border: none; /* Removed icons border */
+  transition: all 0.3s ease;
+}
+
+.agent-card:hover .agent-icon-wrapper {
+  transform: scale(1.1);
+  border-color: rgba(212, 175, 55, 0.8);
+}
+
+.agent-info {
+  flex: 1;
+  margin-bottom: 1.5rem;
+  z-index: 1;
+}
+
+.agent-info h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+.agent-info .agent-role {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ff0033; /* Red role text */
+  margin-bottom: 0.75rem;
+}
+
+.agent-info p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #aaa;
+  line-height: 1.5;
+}
+
+.agent-connect-btn {
+  background: rgba(255, 0, 51, 0.1);
+  border: 1px solid rgba(255, 0, 51, 0.2);
+  color: var(--accent-red);
+  padding: 0.6rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  margin-top: auto;
+}
+
+.agent-connect-btn:hover {
+  background: var(--accent-red);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 0, 51, 0.3);
+}
+
+.agent-card:hover .agent-connect-btn {
+  background: rgba(255, 0, 51, 0.1); /* Slight red bg */
+  color: #fff;
+  border-color: rgba(255, 0, 51, 0.8);
+}
+
+/* Uncensored/Moon Mode Accent (override gold slightly with red/moon accents) */
+.uncensored-mode .agent-card:hover {
+  border-color: rgba(139, 0, 0, 0.5);
+  box-shadow: 0 10px 40px rgba(139, 0, 0, 0.15);
+}
+
+.uncensored-mode .agent-card:hover .agent-connect-btn {
+  background: rgba(139, 0, 0, 0.1);
+  color: #ff4d4d;
+  border-color: rgba(139, 0, 0, 0.4);
+}
+
+.uncensored-mode .particle {
+  border-color: rgba(139, 0, 0, 0.4); /* Red particles in moon mode */
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Scrollbar styling for the view */
+.agents-view::-webkit-scrollbar {
+  width: 6px;
+}
+.agents-view::-webkit-scrollbar-track {
+  background: transparent;
+}
+.agents-view::-webkit-scrollbar-thumb {
+  background: rgba(255, 0, 51, 0.2); /* Red scrollbar */
+  border-radius: 3px;
+}
+.agents-view::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 0, 51, 0.4);
+}
+
+.agent-card.create-card {
+  border: 1px dashed rgba(255, 0, 51, 0.3);
+  background: rgba(255, 0, 51, 0.02);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 180px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.agent-card.create-card:hover {
+  background: rgba(255, 0, 51, 0.05);
+  border-color: var(--accent-red);
+  transform: translateY(-2px);
+}
+
+.agent-card.create-card .agent-icon-wrapper {
+  margin-bottom: 1rem;
+  background: rgba(255, 0, 51, 0.1);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.accent-red {
+  color: var(--accent-red);
+}
+
