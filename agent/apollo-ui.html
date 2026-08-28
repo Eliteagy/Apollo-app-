@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8" />
+<title>Apollo</title>
+<style>
+  html, body {
+    margin: 0; height: 100%; background: #05060a;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  #orb {
+    width: 160px; height: 160px; border-radius: 50%;
+    background: radial-gradient(circle, #7dd3fc, #1e3a8a);
+    box-shadow: 0 0 60px 10px rgba(125, 211, 252, 0.5);
+    transition: transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+  }
+  #status { position: absolute; bottom: 24px; color: #94a3b8; font-family: sans-serif; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div id="orb"></div>
+  <div id="status">idle</div>
+  <script>
+    const MOOD_COLORS = {
+      neutral: ["#7dd3fc", "#1e3a8a"],
+      focused: ["#facc15", "#92400e"],
+      alert: ["#f87171", "#7f1d1d"],
+      friendly: ["#86efac", "#14532d"],
+    };
+
+    window.Apollo = {
+      setMood(mood, intensity) {
+        const orb = document.getElementById("orb");
+        const status = document.getElementById("status");
+        const [c1, c2] = MOOD_COLORS[mood] || MOOD_COLORS.neutral;
+        orb.style.background = `radial-gradient(circle, ${c1}, ${c2})`;
+        const scale = 0.9 + Math.min(1, Math.max(0, intensity)) * 0.3;
+        orb.style.transform = `scale(${scale})`;
+        status.textContent = mood;
+      },
+      setState(state) {
+        const status = document.getElementById("status");
+        if (state && state.label) {
+          status.textContent = state.label;
+        }
+      },
+    };
+  </script>
+</body>
+</html>
