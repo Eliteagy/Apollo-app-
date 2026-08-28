@@ -1,0 +1,25 @@
+llm:
+  default_provider: "claude"
+  claude:
+    api_key_env: "ANTHROPIC_API_KEY"
+    model: "claude-sonnet-5"
+  gemini:
+    api_key_env: "GEMINI_API_KEY"
+    model: "gemini-3.5-flash"   # confirmar modelo atual antes de correr — Google descontinua com frequência
+
+stt:
+  wake_word: "apollo"
+  whisper_model_wakeword: "tiny"
+  whisper_model_command: "base"
+  fallback_provider: "gemini"   # usa a mesma GEMINI_API_KEY se o Whisper local falhar
+
+voice:
+  provider: "TBD"
+  voice_id: "PLACEHOLDER"
+
+tts:
+  engine: "pyttsx3"
+
+cast:
+  enabled: true
+  name_hint: "nest mini"
