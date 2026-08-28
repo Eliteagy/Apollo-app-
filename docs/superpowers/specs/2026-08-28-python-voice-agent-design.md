@@ -33,6 +33,7 @@ Apollo AI local/
         gemini_provider.py   # google-genai SDK, response_schema
     stt_engine.py             # wake word local + transcrição + fallback Gemini
     tts_engine.py             # speak(text, voice_id) — pyttsx3 por omissão
+    cast_bridge.py            # descoberta + cast para Google Home/Nest na rede local
     pc_actions.py             # executa o vocabulário de actions no Windows
     main.py                   # orquestrador / loop principal
     apollo-ui.html            # janela pywebview, expõe Apollo.setMood / Apollo.setState
@@ -68,7 +69,9 @@ Apollo AI local/
    - se falhar de novo: `{"speech": "<aviso em PT>", "mood": "alert", "intensity": 0.5, "actions": []}`.
 7. `pc_actions.execute(actions)` corre cada action da lista (ver vocabulário abaixo). Erros por action
    são capturados individualmente — uma action falhada não interrompe as restantes nem o `speech`.
-8. `tts_engine.speak(response["speech"], config["voice"]["voice_id"])`.
+8. `tts_engine.speak(response["speech"], config["voice"]["voice_id"], cast_target)`, onde
+   `cast_target` vem de `cast_bridge.get_active_device()` — se houver um Google Home/Nest descoberto
+   na rede local, a fala é transmitida para lá (via Cast); caso contrário toca nas colunas do PC.
 9. `main.py` chama `window.evaluate_js(...)` no `pywebview` para `Apollo.setMood(mood, intensity)` e
    `Apollo.setState(...)`, exatamente como a `apollo-ui.html` espera.
 10. Volta ao passo 1.
@@ -136,11 +139,36 @@ window.evaluate_js(f"Apollo.setState({json.dumps(state)})")
 
 ## TTS (`tts_engine.py`)
 
-Interface única: `speak(text: str, voice_id: str | None) -> None`.
+Interface única: `speak(text: str, voice_id: str | None, cast_device: pychromecast.Chromecast | None = None) -> None`.
 
 Implementação por omissão: `pyttsx3` (SAPI5, 100% offline, zero conta) — para o pipeline correr de
 ponta a ponta já. `config.yaml` mantém `voice.provider` e `voice.voice_id` como placeholders; quando a
 skill de voz for definida, troca-se apenas o corpo de `speak()` — o resto do sistema não muda.
+
+Quando `cast_device` é passado: `pyttsx3.save_to_file()` gera um `.wav` temporário em vez de tocar
+localmente; `cast_bridge` serve esse ficheiro por um HTTP server efémero (`http.server` numa thread,
+porta aleatória) e chama `cast_device.media_controller.play_media(url, "audio/wav")`.
+
+## Google Home / Nest (`cast_bridge.py`)
+
+Replica, em Python, o que `useGoogleHomeAutoConnect.ts` + `castv2-client`/`bonjour-service` já fazem
+na app React — descoberta de dispositivo Google Cast na rede local via **mDNS**, sem OAuth nem conta
+cloud:
+
+- Usa `pychromecast` (que já inclui a descoberta mDNS por baixo, via `zeroconf`) em vez de
+  `bonjour-service` + `castv2-client` (que são bibliotecas Node) — é o equivalente direto em Python.
+- `cast_bridge.discover_device(name_hint: str | None) -> pychromecast.Chromecast | None`: procura na
+  rede local um dispositivo cujo nome contenha "nest mini", "google home" ou "mini" (mesma heurística
+  do hook React); se não encontrar por nome mas houver dispositivos, usa o primeiro como fallback.
+  Corre uma vez no arranque do `main.py` (equivalente ao `useEffect` de auto-connect).
+- `cast_bridge.get_active_device()`: devolve o dispositivo já descoberto (cacheado em memória, tal
+  como o hook React cacheia o host em `localStorage`) ou `None` se nenhum foi encontrado.
+- `tts_engine.speak()` recebe esse dispositivo opcionalmente: se presente, transmite o áudio gerado
+  (ficheiro temporário local servido por um pequeno HTTP server efémero, porque o protocolo Cast
+  precisa de uma URL, não de bytes diretos) para lá via `device.media_controller.play_media(url, ...)`;
+  se ausente, toca localmente (`pyttsx3` fala diretamente nas colunas do PC, sem passar por ficheiro).
+- Falha de descoberta (nenhum dispositivo na rede, rede diferente, etc.) não bloqueia o arranque —
+  `main.py` regista aviso e segue com fala local.
 
 ## `config.yaml`
 
@@ -166,6 +194,10 @@ voice:
 
 tts:
   engine: "pyttsx3"              # placeholder até a skill de voz definir o motor final
+
+cast:
+  enabled: true
+  name_hint: "nest mini"         # substring procurada no nome dos dispositivos Cast na rede local
 ```
 
 ## Segredos
@@ -179,6 +211,7 @@ código. `.env.example` documenta as chaves esperadas sem valores.
 - Falha de rede/API num provider → mensagem de erro falada em PT, loop continua a ouvir.
 - Falha de STT local → fallback Gemini; falha de ambos → aviso falado curto, volta a ouvir.
 - Falha de uma `action` individual → regista o erro, não interrompe `speech` nem as restantes actions.
+- Falha de descoberta/ligação ao dispositivo Cast → aviso registado, `tts_engine` cai para fala local.
 - Nenhuma exceção não tratada deve matar o loop principal de `main.py`.
 
 ## Testes
